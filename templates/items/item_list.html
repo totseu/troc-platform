@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Objets disponibles</title>
+</head>
+<body>
+
+<h1>📦 Liste des objets</h1>
+
+{% for item in items %}
+    <div style="border:1px solid #ccc; padding:10px; margin:10px;">
+        <h3>{{ item.titre }}</h3>
+        <p>{{ item.description }}</p>
+        <p>Catégorie : {{ item.categorie }}</p>
+
+        <a href="/items/{{ item.id }}/">Voir détail</a>
+        <a href="/trades/create/{{ item.id }}/">Proposer échange</a>
+    </div>
+{% endfor %}
+
+</body>
+</html>

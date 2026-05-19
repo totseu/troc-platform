@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>{% block title %}Auth{% endblock %}</title>
+</head>
+
+<body class="bg-gray-50 flex flex-col items-center justify-center min-h-screen">
+
+    <!-- LOGO RETOUR HOME -->
+    <a href="/" class="absolute top-6 left-6 flex items-center gap-2 text-black font-black text-lg">
+        <span class="w-3 h-3 bg-lime-400 rounded-full"></span>
+        TrocApp
+    </a>
+
+    {% block content %}{% endblock %}
+
+</body>
+</html>

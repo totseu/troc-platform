@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="relative bg-gradient-to-br from-gray-950 via-gray-900 to-black rounded-2xl px-8 py-16 mb-10 overflow-hidden">
+
+  <!-- background grid -->
+  <div class="absolute inset-0 opacity-10"
+       style="background-image: linear-gradient(white 1px, transparent 1px), linear-gradient(90deg, white 1px, transparent 1px); background-size: 40px 40px;">
+  </div>
+
+  <div class="relative z-10 text-center max-w-3xl mx-auto">
+
+    <span class="inline-block mb-5 px-4 py-1 text-xs uppercase tracking-widest bg-white/10 border border-white/10 text-white/70 rounded-full">
+      🔄 Plateforme de troc étudiante
+    </span>
+
+   <h1 class="text-3xl sm:text-4xl md:text-6xl font-black text-white leading-tight">
+      Échange tes objets <br>
+      <span class="text-lime-400">sans argent.</span>
+    </h1>
+
+    <p class="text-white/60 text-base md:text-lg mb-8">
+      Donne une seconde vie à tes objets et trouve ce dont tu as besoin grâce à un système simple et sécurisé.
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+
+      <a href="/items/"
+         class="bg-lime-400 text-black px-6 py-3 rounded-xl font-semibold hover:bg-lime-300 transition">
+        🔍 Explorer les objets
+      </a>
+
+      <a href="/users/register/"
+         class="bg-white/10 text-white px-6 py-3 rounded-xl border border-white/10 hover:bg-white/20 transition">
+        ✨ Créer un compte
+      </a>
+
+      <a href="/users/login/"
+         class="text-white px-6 py-3 rounded-xl border border-white/10 hover:bg-white/10 transition">
+        🔐 Connexion
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="grid md:grid-cols-3 gap-6 mb-12">
+
+  <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition">
+    <div class="text-3xl mb-3">📦</div>
+    <h3 class="font-bold text-gray-900 mb-2">Publie facilement</h3>
+    <p class="text-gray-500 text-sm">Ajoute ton objet en quelques secondes avec photo et description.</p>
+  </div>
+
+  <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition">
+    <div class="text-3xl mb-3">🔍</div>
+    <h3 class="font-bold text-gray-900 mb-2">Recherche intelligente</h3>
+    <p class="text-gray-500 text-sm">Trouve des objets proches de toi ou par catégorie.</p>
+  </div>
+
+  <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition">
+    <div class="text-3xl mb-3">🤝</div>
+    <h3 class="font-bold text-gray-900 mb-2">Échange sécurisé</h3>
+    <p class="text-gray-500 text-sm">Chaque échange est validé par les deux utilisateurs.</p>
+  </div>
+
+</section>
+
+<!-- STATS -->
+<section class="bg-white rounded-2xl p-8 mb-12 grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+
+  <div>
+    <h2 class="text-3xl font-black text-gray-900">+2 400</h2>
+    <p class="text-gray-500 text-sm">Utilisateurs</p>
+  </div>
+
+  <div>
+    <h2 class="text-3xl font-black text-gray-900">+9 000</h2>
+    <p class="text-gray-500 text-sm">Échanges</p>
+  </div>
+
+  <div>
+    <h2 class="text-3xl font-black text-gray-900">4.9★</h2>
+    <p class="text-gray-500 text-sm">Satisfaction</p>
+  </div>
+
+</section>
+
+<!-- PRODUITS RÉCENTS -->
+<section class="mb-12">
+
+  <div class="flex items-center justify-between mb-4">
+    <h2 class="text-xl font-black text-gray-900">
+      🔥 Produits récents
+    </h2>
+    <a href="/items/" class="text-sm text-gray-500 hover:text-black">
+      Voir tout →
+    </a>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+
+    {% for item in recent_items %}
+
+    <div class="bg-white rounded-2xl shadow-sm hover:shadow-lg transition overflow-hidden">
+
+      <!-- IMAGE -->
+      {% if item.image %}
+        <img src="{{ item.image.url }}" class="h-44 w-full object-cover">
+      {% else %}
+        <div class="h-44 bg-gray-100 flex items-center justify-center text-gray-400">
+          Pas d'image
+        </div>
+      {% endif %}
+
+      <!-- INFO -->
+      <div class="p-4">
+
+        <h3 class="font-bold text-gray-900">
+          {{ item.title }}
+        </h3>
+
+        <p class="text-sm text-gray-500 mt-1">
+          {{ item.description|truncatechars:70 }}
+        </p>
+
+        <a href="/items/{{ item.id }}/"
+           class="inline-block mt-3 text-lime-600 text-sm font-medium hover:underline">
+          Voir détail →
+        </a>
+
+      </div>
+
+    </div>
+
+    {% endfor %}
+
+  </div>
+
+</section>
+
+<!-- FINAL CTA -->
+<section class="bg-lime-400 rounded-2xl p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+
+  <div>
+    <h2 class="text-2xl font-black text-black mb-2">
+      Prêt à commencer ?
+    </h2>
+    <p class="text-black/70 text-sm">
+      Rejoins la communauté et commence à échanger dès aujourd’hui.
+    </p>
+  </div>
+
+  <a href="/users/register/"
+     class="bg-black text-white px-6 py-3 rounded-xl font-semibold hover:bg-gray-900 transition">
+    🚀 S'inscrire gratuitement
+  </a>
+
+</section>
+
+
+{% endblock %}

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrocApp</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-50 text-gray-900 overflow-x-hidden">
+
+<!-- NAVBAR FIXE -->
+<nav class="fixed top-0 left-0 w-full z-50 bg-white/80 backdrop-blur border-b border-gray-200">
+
+  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+
+    <!-- LOGO -->
+    <a href="/" class="font-black text-lg">🔄 TrocApp</a>
+
+    <!-- DESKTOP MENU -->
+    <div class="hidden md:flex items-center gap-6 text-sm">
+      <a href="/items/" class="hover:text-black text-gray-600">Explorer</a>
+      <a href="/users/login/" class="hover:text-black text-gray-600">Connexion</a>
+      <a href="/users/register/" class="bg-black text-white px-4 py-2 rounded-lg">
+        S'inscrire
+      </a>
+    </div>
+
+    <!-- MOBILE BUTTON -->
+    <button class="md:hidden text-2xl" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')">
+      ☰
+    </button>
+
+  </div>
+
+  <!-- MOBILE MENU -->
+  <div id="mobileMenu" class="hidden md:hidden px-4 pb-4 flex flex-col gap-3 text-sm bg-white border-t">
+
+    <a href="/items/" class="py-2">Explorer</a>
+    <a href="/users/login/" class="py-2">Connexion</a>
+    <a href="/users/register/" class="py-2 font-bold text-black">S'inscrire</a>
+
+  </div>
+
+</nav>
+
+<!-- espace navbar -->
+<div class="h-16"></div>
+<!-- IMPORTANT: espace pour éviter que la navbar cache le contenu -->
+<div class="h-16"></div>
+<!-- CONTENU -->
+<div class="container mx-auto p-4">
+
+    {% block content %}
+    {% endblock %}
+
+</div>
+
+
+<!-- FOOTER -->
+<footer class="bg-gray-950 text-white mt-16">
+
+  <div class="max-w-6xl mx-auto px-6 py-10 grid md:grid-cols-3 gap-8">
+
+    <div>
+      <h2 class="font-black text-lg mb-2">🔄 TrocApp</h2>
+      <p class="text-gray-400 text-sm">
+        Plateforme d’échange entre étudiants pour donner une seconde vie aux objets.
+      </p>
+    </div>
+
+    <div>
+      <h3 class="font-semibold mb-2">Liens</h3>
+      <ul class="text-gray-400 text-sm space-y-2">
+        <li><a href="/" class="hover:text-white">Accueil</a></li>
+        <li><a href="/items/" class="hover:text-white">Objets</a></li>
+        <li><a href="/users/register/" class="hover:text-white">Inscription</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="font-semibold mb-2">Contact</h3>
+      <p class="text-gray-400 text-sm">
+        Email: totseunathan@gmail.com<br>
+        Tel: +237 691 727 382
+      </p>
+    </div>
+
+  </div>
+
+  <div class="border-t border-white/10 text-center py-4 text-gray-500 text-xs">
+    © 2026 TrocApp - Tous droits réservés
+  </div>
+
+</footer>
+
+</body>
+</html>

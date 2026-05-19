@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Détail objet</title>
+</head>
+<body>
+
+<h1>{{ item.titre }}</h1>
+
+<p>{{ item.description }}</p>
+<p>Catégorie : {{ item.categorie }}</p>
+
+<a href="/trades/create/{{ item.id }}/">Proposer un échange</a>
+
+</body>
+</html>

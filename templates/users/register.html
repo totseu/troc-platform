@@ -1,0 +1,62 @@
+{% extends 'users/auth_base.html' %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block content %}
+
+<div class="w-full max-w-2xl bg-white rounded-2xl shadow-lg p-8">
+
+    <h2 class="text-2xl font-black text-center mb-6">
+         Créer un compte
+    </h2>
+
+    <form method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {% csrf_token %}
+
+        <input name="username" placeholder="Nom d'utilisateur"
+               class="border p-3 rounded-lg w-full">
+
+        <input name="email" placeholder="Email"
+               class="border p-3 rounded-lg w-full">
+
+        <input name="first_name" placeholder="Prénom"
+               class="border p-3 rounded-lg w-full">
+
+        <input name="last_name" placeholder="Nom"
+               class="border p-3 rounded-lg w-full">
+
+        <input name="phone" placeholder="Téléphone"
+               class="border p-3 rounded-lg w-full">
+
+        <input name="city" placeholder="Ville"
+               class="border p-3 rounded-lg w-full">
+
+        <input name="address" placeholder="Adresse"
+               class="border p-3 rounded-lg w-full">
+
+        <input type="date" name="birth_date"
+               class="border p-3 rounded-lg w-full">
+
+        <select name="role" class="border p-3 rounded-lg w-full">
+            <option value="buyer">Acheteur</option>
+            <option value="seller">Vendeur</option>
+        </select>
+
+        <input type="password" name="password" placeholder="Mot de passe"
+               class="border p-3 rounded-lg w-full">
+
+        <button type="submit"
+                class="md:col-span-2 bg-black text-white py-3 rounded-lg hover:bg-gray-800">
+            Créer mon compte
+        </button>
+
+    </form>
+
+    <p class="text-center text-sm mt-4 text-gray-500">
+        Déjà un compte ?
+        <a href="/users/login/" class="text-black font-semibold">Connexion</a>
+    </p>
+
+</div>
+
+{% endblock %}

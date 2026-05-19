@@ -1,0 +1,59 @@
+{% extends 'base_dashboard.html' %}
+
+{% block title %}Vendeur{% endblock %}
+
+{% block sidebar %}
+
+<aside class="w-64 bg-gray-900 text-white p-5 hidden md:block">
+
+    <h2 class="text-xl font-black mb-6">🛍️ Vendeur</h2>
+
+    <nav class="space-y-2 text-sm">
+
+        <a href="/" class="block p-2 rounded hover:bg-gray-800">🏠 Accueil</a>
+        <a href="/items/create/" class="block p-2 rounded hover:bg-gray-800">➕ Ajouter objet</a>
+        <a href="/items/" class="block p-2 rounded hover:bg-gray-800">📦 Mes objets</a>
+        <a href="#" class="block p-2 rounded hover:bg-gray-800">🤝 Échanges</a>
+        <a href="#" class="block p-2 rounded hover:bg-gray-800">📊 Stats</a>
+        <a href="#" class="block p-2 rounded hover:bg-gray-800">👤 Profil</a>
+
+    </nav>
+
+</aside>
+
+{% endblock %}
+
+{% block content %}
+
+<h2 class="text-2xl font-black mb-6">Dashboard vendeur 🧑‍💼</h2>
+
+<!-- STATS -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+
+    <div class="bg-white p-4 rounded-xl shadow">
+        📦 Produits
+    </div>
+
+    <div class="bg-white p-4 rounded-xl shadow">
+        🤝 Échanges
+    </div>
+
+    <div class="bg-white p-4 rounded-xl shadow">
+        📈 Vues
+    </div>
+
+</div>
+
+<!-- ACTION -->
+<div class="bg-white p-6 rounded-xl shadow">
+
+    <h3 class="font-bold mb-2">🚀 Publier un objet</h3>
+
+    <a href="/items/create/"
+       class="inline-block bg-black text-white px-4 py-2 rounded-lg">
+        ➕ Ajouter
+    </a>
+
+</div>
+
+{% endblock %}

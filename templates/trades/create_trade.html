@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Proposer échange</title>
+</head>
+<body>
+
+<h1>🔄 Proposer un échange pour {{ item.titre }}</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Choisir ton objet :</label>
+    <select name="item_offered">
+        {% for i in user_items %}
+            <option value="{{ i.id }}">{{ i.titre }}</option>
+        {% endfor %}
+    </select>
+
+    <button type="submit">Envoyer la proposition</button>
+</form>
+
+</body>
+</html>

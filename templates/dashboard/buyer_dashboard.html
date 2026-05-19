@@ -1,0 +1,52 @@
+{% extends 'base_dashboard.html' %}
+
+{% block title %}Acheteur{% endblock %}
+
+{% block sidebar %}
+
+<aside class="w-64 bg-white border-r p-5 hidden md:block">
+
+    <h2 class="text-xl font-black mb-6">👤 Acheteur</h2>
+
+    <nav class="space-y-2 text-sm">
+
+        <a href="/" class="block p-2 rounded hover:bg-gray-100">🏠 Accueil</a>
+        <a href="/items/" class="block p-2 rounded hover:bg-gray-100">🔎 Explorer</a>
+        <a href="#" class="block p-2 rounded hover:bg-gray-100">❤️ Favoris</a>
+        <a href="#" class="block p-2 rounded hover:bg-gray-100">🤝 Échanges</a>
+        <a href="#" class="block p-2 rounded hover:bg-gray-100">👤 Profil</a>
+
+    </nav>
+
+</aside>
+
+{% endblock %}
+
+{% block content %}
+
+<h2 class="text-2xl font-black mb-6">Bienvenue 👋</h2>
+
+<!-- STATS -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+
+    <div class="bg-white p-4 rounded-xl shadow">
+        🔎 Objets consultés
+    </div>
+
+    <div class="bg-white p-4 rounded-xl shadow">
+        ❤️ Favoris
+    </div>
+
+    <div class="bg-white p-4 rounded-xl shadow">
+        🤝 Échanges
+    </div>
+
+</div>
+
+<!-- RECOMMANDATIONS -->
+<div class="bg-white p-5 rounded-xl shadow">
+    <h3 class="font-bold mb-3">🔥 Recommandé pour toi</h3>
+    <p class="text-gray-500 text-sm">Les meilleurs objets selon tes recherches</p>
+</div>
+
+{% endblock %}

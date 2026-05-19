@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mes échanges</title>
+</head>
+<body>
+
+<h1>🤝 Échanges reçus</h1>
+
+{% for trade in trades %}
+    <div style="border:1px solid #ccc; padding:10px; margin:10px;">
+        <p>Demandeur : {{ trade.requester }}</p>
+        <p>Objet demandé : {{ trade.item_requested.titre }}</p>
+        <p>Objet proposé : {{ trade.item_offered.titre }}</p>
+        <p>Status : {{ trade.status }}</p>
+    </div>
+{% endfor %}
+
+</body>
+</html>
